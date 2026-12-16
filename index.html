@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Namma Milestones: 65 places to go from Bangalore</title>
-  <meta name="description" content="65 places you can get to from Bangalore, nearest first. How far, how to reach, when to go and one thing worth knowing about each.">
+  <meta name="description" content="65 places you can get to from Bangalore. Videos, where to stay, what visitors say, opening hours and a rating out of 5 for each one.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Namma Milestones: 65 places to go from Bangalore">
-  <meta property="og:description" content="How far, how to reach, when to go and one thing worth knowing about each.">
+  <meta property="og:description" content="Videos, where to stay, what visitors say, opening hours and a rating out of 5 for each one.">
   <meta property="og:url" content="https://harshtoshn88.github.io/namma-milestones/">
   <meta property="og:image" content="https://harshtoshn88.github.io/namma-milestones/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Kannada:wght@500;600&family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261216">
   <script>
     try {
       var t = localStorage.getItem('theme');
@@ -44,7 +44,7 @@
     <div class="hero-inner">
       <div class="hero-copy">
         <h1>Where to this weekend?</h1>
-        <p>65 places you can get to from Bangalore, nearest first. For each one: how far it is, how to reach it, when to go and one thing worth knowing.</p>
+        <p>65 places you can get to from Bangalore. For each one: how to reach it, videos, where to stay, what visitors say, when it’s open and our rating out of 5.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#controls">Start driving</a>
           <button class="btn btn-glass" type="button" id="heroMap">See them on a map</button>
@@ -74,9 +74,18 @@
           <span class="vh">When are you going?</span>
           <select id="month"><option value="0">Any month</option></select>
         </label>
+        <label class="month">
+          <span class="vh">Sort places</span>
+          <select id="sort">
+            <option value="near">Nearest first</option>
+            <option value="rated">Top rated first</option>
+            <option value="loved">Most reviewed first</option>
+          </select>
+        </label>
         <button class="btn" type="button" id="surprise">Surprise me</button>
         <div class="views" role="group" aria-label="View">
           <button type="button" data-view="road" aria-pressed="true">Road</button>
+          <button type="button" data-view="reels" aria-pressed="false">Reels</button>
           <button type="button" data-view="map" aria-pressed="false">Map</button>
         </div>
       </div>
@@ -118,15 +127,59 @@
 
   <footer class="foot">
     <p>Distances are by road from Vidhana Soudha, calculated on OpenStreetMap data with OSRM. Drive times are estimates, and Bangalore traffic has opinions of its own. Check timings, permits and closures before you set out.</p>
+    <p>Ratings, opening hours and hotel picks are from Google Maps as of 16 December 2026, and visitor comments are paraphrased from Google reviews. Videos belong to their creators on YouTube. “Our rating” is an opinion, and nobody paid to be listed.</p>
     <p>Photographs come from Wikimedia Commons. Each one is credited to its photographer and linked to its licence.</p>
   </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-in">
+      <header class="sheet-head">
+        <img id="sheetPhoto" alt="">
+        <div class="sheet-title">
+          <p id="sheetKm"></p>
+          <h2 id="sheetTitle"></h2>
+        </div>
+        <button class="round sheet-close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="tabs" id="sheetTabs" role="tablist" aria-label="About this place"></div>
+      <div class="sheet-scroll" id="sheetPanel" role="tabpanel"></div>
+      <footer class="sheet-foot">
+        <button class="btn btn-icon" type="button" id="sheetPrev" aria-label="Previous place">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn" id="sheetShare" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <a class="btn btn-solid" id="sheetGo" target="_blank" rel="noopener">Directions</a>
+        <button class="btn btn-icon" type="button" id="sheetNext" aria-label="Next place">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog class="reels" id="reels" aria-label="Reels from places near Bangalore">
+    <div class="reels-track" id="reelsTrack"></div>
+    <button class="round reels-close" type="button" data-close aria-label="Close reels">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>
+    </button>
+    <div class="reels-nav">
+      <button class="round" type="button" data-reel="-1" aria-label="Previous reel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="round" type="button" data-reel="1" aria-label="Next reel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </dialog>
 
   <div class="odo" id="odo" aria-hidden="true">
     <div class="odo-digits" id="odoDigits"></div>
     <div class="odo-text"><strong id="odoName"></strong><span>km from Bengaluru</span></div>
   </div>
 
-  <script src="places.js"></script>
-  <script src="app.js"></script>
+  <script src="places.js?v=20261216"></script>
+  <script src="extras.js?v=20261216"></script>
+  <script src="app.js?v=20261216"></script>
 </body>
 </html>
