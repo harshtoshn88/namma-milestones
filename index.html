@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Namma Milestones: 65 places to go from Bangalore</title>
+  <meta name="description" content="65 places you can get to from Bangalore, nearest first. How far, how to reach, when to go and one thing worth knowing about each.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Namma Milestones: 65 places to go from Bangalore">
+  <meta property="og:description" content="How far, how to reach, when to go and one thing worth knowing about each.">
+  <meta property="og:url" content="https://harshtoshn88.github.io/namma-milestones/">
+  <meta property="og:image" content="https://harshtoshn88.github.io/namma-milestones/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b6b3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Kannada:wght@500;600&family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="hero" id="top">
+    <img class="hero-photo" id="heroPhoto" alt="The sun rising over a blanket of clouds, seen from Nandi Hills" fetchpriority="high">
+    <nav class="hero-nav">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 32 40" aria-hidden="true"><path d="M2 16a14 14 0 0 1 28 0v22H2z" fill="#fff"/><path d="M2 16a14 14 0 0 1 28 0v3H2z" fill="#f2b705"/><path d="M11 28h10" stroke="#1b2127" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Namma Milestones</span>
+      </a>
+      <button class="theme" id="theme" type="button" aria-label="Switch between day and night colours">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" fill="currentColor"/></svg>
+      </button>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>Where to this weekend?</h1>
+        <p>65 places you can get to from Bangalore, nearest first. For each one: how far it is, how to reach it, when to go and one thing worth knowing.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#controls">Start driving</a>
+          <button class="btn btn-glass" type="button" id="heroMap">See them on a map</button>
+        </div>
+      </div>
+
+      <div class="signboard">
+        <p class="sign-head"><span lang="kn">ಬೆಂಗಳೂರಿನಿಂದ</span><span>From Bengaluru</span></p>
+        <ul id="signList"></ul>
+      </div>
+    </div>
+
+    <a class="hero-credit" id="heroCredit" target="_blank" rel="noopener"></a>
+  </header>
+
+  <div class="controls" id="controls">
+    <div class="controls-inner">
+      <div class="bands" role="group" aria-label="How far do you want to go?" id="bands"></div>
+      <div class="moods" role="group" aria-label="What are you in the mood for?" id="moods"></div>
+      <div class="controls-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M15.500 15.500L21 21" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+          <span class="vh">Search places</span>
+          <input type="search" id="q" placeholder="Try coffee, waterfall or Hampi" autocomplete="off">
+        </label>
+        <label class="month">
+          <span class="vh">When are you going?</span>
+          <select id="month"><option value="0">Any month</option></select>
+        </label>
+        <button class="btn" type="button" id="surprise">Surprise me</button>
+        <div class="views" role="group" aria-label="View">
+          <button type="button" data-view="road" aria-pressed="true">Road</button>
+          <button type="button" data-view="map" aria-pressed="false">Map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="road" id="road">
+    <p class="count" id="count" aria-live="polite"></p>
+    <ol class="stops" id="stops"></ol>
+    <div class="empty" id="empty" hidden>
+      <p>Nothing matches those filters.</p>
+      <button class="btn btn-solid" type="button" id="reset">Show all places</button>
+    </div>
+  </main>
+
+  <section class="mapview" id="mapview" hidden aria-label="Map of places">
+    <div id="map"></div>
+    <div class="route-card" id="routeCard" hidden>
+      <p class="route-title" id="routeTitle"></p>
+      <p class="route-meta" id="routeMeta"></p>
+      <div class="actions">
+        <a class="btn btn-solid" id="routeGo" target="_blank" rel="noopener">Open in Google Maps</a>
+        <button class="btn" type="button" id="routeRead">Read about it</button>
+        <button class="btn" type="button" id="routeClose">Show all places</button>
+      </div>
+    </div>
+    <p class="map-error" id="mapError" hidden>The map didn't load. Check your connection and press Map again.</p>
+  </section>
+
+  <section class="book">
+    <h2>Picked one? Book the way there.</h2>
+    <ul>
+      <li><a href="https://ksrtc.in" target="_blank" rel="noopener"><strong>KSRTC</strong><span>Karnataka's state buses, from the ordinary red ones to the Airavat.</span></a></li>
+      <li><a href="https://www.irctc.co.in/nget/train-search" target="_blank" rel="noopener"><strong>IRCTC</strong><span>Train tickets. For long weekends, book weeks ahead.</span></a></li>
+      <li><a href="https://www.redbus.in/" target="_blank" rel="noopener"><strong>redBus</strong><span>Private and state buses side by side, including overnight sleepers.</span></a></li>
+      <li><a href="https://www.driveu.in/" target="_blank" rel="noopener"><strong>DriveU</strong><span>A driver for your own car, so you can sleep on the way back.</span></a></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>Distances are by road from Vidhana Soudha, calculated on OpenStreetMap data with OSRM. Drive times are estimates, and Bangalore traffic has opinions of its own. Check timings, permits and closures before you set out.</p>
+    <p>Photographs come from Wikimedia Commons. Each one is credited to its photographer and linked to its licence.</p>
+  </footer>
+
+  <div class="odo" id="odo" aria-hidden="true">
+    <div class="odo-digits" id="odoDigits"></div>
+    <div class="odo-text"><strong id="odoName"></strong><span>km from Bengaluru</span></div>
+  </div>
+
+  <script src="places.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
